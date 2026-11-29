@@ -1,5 +1,6 @@
 ---
 title: Radio Noël (L'Originale) : La magie des fêtes en musique
+permalink: "/radio-noel-originale/"
 layout: post
 author: BlindHelp
 ---
