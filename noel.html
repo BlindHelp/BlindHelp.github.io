@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Musiques et webradios de Noël</title>
+  <style>
+    :root { --bg: #ffffff; --text: #111111; --border: #cccccc; --accent: #005fcc; --surface: #f4f4f4; --active-bg: #e6f0fa; }
+    body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.5; margin: 0 auto; padding: 1.5rem; max-width: 52rem; background: var(--bg); color: var(--text); }
+    h1, h2 { line-height: 1.25; }
+    ul { list-style: none; padding: 0; margin: 0 0 1.5rem 0; }
+    li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.75rem; padding: 0.75rem; border: 1px solid var(--border); border-radius: 4px; }
+    li.en-cours { background-color: var(--active-bg); border-color: var(--accent); border-left-width: 5px; }
+    button { font: inherit; padding: 0.45rem 0.9rem; cursor: pointer; background: #ffffff; color: var(--text); border: 1px solid #555555; border-radius: 4px; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    button[aria-pressed="true"] { background: var(--accent); color: #ffffff; border-color: var(--accent); font-weight: 600; }
+    button:focus-visible, audio:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .statut { margin: 1rem 0; padding: 0.75rem 1rem; background: var(--surface); border-left: 4px solid #333333; }
+    .controles-globaux, .controles-volume { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.75rem; }
+    .indicateur-volume { font-weight: 600; min-width: 7.5rem; text-align: center; padding: 0.45rem 0.6rem; background: var(--surface); border-radius: 4px; }
+    audio { width: 100%; margin-top: 0.5rem; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    details { margin-bottom: 1.5rem; padding: 0.75rem; border: 1px solid var(--border); border-radius: 4px; }
+    summary { cursor: pointer; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Musiques et webradios de Noël</h1>
+    <nav aria-label="Accès rapide aux sections">
+      <a href="#lecteur-titre">Aller au lecteur</a> |
+      <a href="#titres-titre">Aller aux morceaux</a> |
+      <a href="#radios-titre">Aller aux webradios</a>
+    </nav>
+  </header>
+
+  <main>
+    <div id="statut-lecture" class="statut" role="status" aria-live="polite" aria-atomic="true">
+      Aucune lecture en cours.
+    </div>
+    <div id="annonce-urgente" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+
+    <details>
+      <summary>Raccourcis clavier (compatibles JAWS et NVDA)</summary>
+      <ul>
+        <li><strong>Alt + Maj + P</strong> : Lire ou mettre en pause</li>
+        <li><strong>Alt + Maj + S</strong> : Arrêter la lecture et réinitialiser</li>
+        <li><strong>Alt + Maj + N</strong> : Morceau ou radio suivante</li>
+        <li><strong>Alt + Maj + B</strong> : Morceau ou radio précédente</li>
+        <li><strong>Alt + Maj + M</strong> : Couper ou rétablir le son (Muet)</li>
+        <li><strong>Alt + Maj + Flèche Haut</strong> : Augmenter le volume de 10 %</li>
+        <li><strong>Alt + Maj + Flèche Bas</strong> : Diminuer le volume de 10 %</li>
+      </ul>
+      <p><small>Note : Sur Firefox, utilisez <code>Alt + Maj + Touche</code>. Sur Chrome/Edge, <code>Alt + Touche</code> fonctionne également pour les lettres.</small></p>
+    </details>
+
+    <section aria-labelledby="lecteur-titre">
+      <h2 id="lecteur-titre">Lecteur audio</h2>
+      <p id="piste-active"><strong>Sélection :</strong> Aucun titre sélectionné.</p>
+      <audio id="lecteur-audio" controls preload="none" aria-labelledby="lecteur-titre">
+        Votre navigateur ne prend pas en charge la lecture audio HTML5.
+      </audio>
+      <div class="controles-globaux" role="group" aria-label="Commandes principales du lecteur">
+        <button type="button" id="bouton-play-pause" accesskey="p" aria-keyshortcuts="Alt+Shift+P" disabled>Lecture</button>
+        <button type="button" id="bouton-stop" accesskey="s" aria-keyshortcuts="Alt+Shift+S" disabled>Arrêter</button>
+        <button type="button" id="bouton-precedent" accesskey="b" aria-keyshortcuts="Alt+Shift+B">Précédent</button>
+        <button type="button" id="bouton-suivant" accesskey="n" aria-keyshortcuts="Alt+Shift+N">Suivant</button>
+      </div>
+      <div class="controles-volume" role="group" aria-label="Contrôle du volume sonore">
+        <button type="button" id="bouton-vol-moins" aria-keyshortcuts="Alt+Shift+ArrowDown" aria-label="Diminuer le volume de 10 %">Volume - 10 %</button>
+        <span id="affichage-volume" class="indicateur-volume" aria-live="off">Volume : 100 %</span>
+        <button type="button" id="bouton-vol-plus" aria-keyshortcuts="Alt+Shift+ArrowUp" aria-label="Augmenter le volume de 10 %" disabled>Volume + 10 %</button>
+        <button type="button" id="bouton-muet" accesskey="m" aria-keyshortcuts="Alt+Shift+M" aria-pressed="false">Couper le son</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="titres-titre">
+      <h2 id="titres-titre">Morceaux (Domaine public)</h2>
+      <ul id="liste-morceaux"></ul>
+    </section>
+
+    <section aria-labelledby="radios-titre">
+      <h2 id="radios-titre">Webradios de Noël en direct</h2>
+      <ul id="liste-radios"></ul>
+    </section>
+  </main>
+
+<!-- 1. Ajout de la bibliothèque hls.js juste avant votre balise <script> principale (ou avant </body>) -->
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.7.4/dist/hls.min.js"></script>
+
+  <script>
+  const catalogue = [
+    // --- MORCEAUX (type: "morceau") ---
+    {
+      id: "m1",
+      type: "morceau",
+      titre: "Angels We Have Heard on High (Les Anges dans nos campagnes)",
+      artiste: "Kevin MacLeod — CC BY 3.0",
+      url: "https://upload.wikimedia.org/wikipedia/commons/b/bb/Angels_We_Have_Heard_on_High_%28Kevin_MacLeod%29_%28ISRC_USUAN1100329%29.oga"
+    },
+    {
+      id: "m2",
+      type: "morceau",
+      titre: "Deck the Halls",
+      artiste: "Kevin MacLeod — CC BY 3.0",
+      url: "https://upload.wikimedia.org/wikipedia/commons/5/53/Deck_the_Halls_%28USAFB_Concert_Band%29.ogg"
+    },
+    {
+      id: "m3",
+      type: "morceau",
+      titre: "Jingle Bells (Vive le vent - 120 bpm)",
+      artiste: "Kevin MacLeod — CC BY 3.0",
+      url: "https://upload.wikimedia.org/wikipedia/commons/4/4a/Jingle_Bells_%28120bpm%29_%28Kevin_MacLeod%29_%28ISRC_USUAN1100187%29.opus"
+    },
+    {
+      id: "m4",
+      type: "morceau",
+      titre: "Silent Night (Douce Nuit)",
+      artiste: "Kevin MacLeod — CC BY 3.0",
+      url: "https://upload.wikimedia.org/wikipedia/commons/2/24/Silent_Night_%28Kevin_MacLeod%29_%28ISRC_USUAN1100075%29.oga"
+    },
+    {
+      id: "m5",
+      type: "morceau",
+      titre: "We Wish You a Merry Christmas",
+      artiste: "Kevin MacLeod — CC BY 3.0",
+      url: "https://upload.wikimedia.org/wikipedia/commons/b/b7/We_Wish_you_a_Merry_Christmas_%28Kevin_MacLeod_%29_%28ISRC_USUAN1100369%29.oga"
+    },
+    {
+      id: "m6",
+      type: "morceau",
+      titre: "Christmas Overture (Concert Band) (United States Air Force Heartland of America Band)",
+      artiste: "Domaine public, CC0 via Wikimedia Commons",
+      url: "https://upload.wikimedia.org/wikipedia/commons/9/95/Christmas_Overture_-_Concert_Band_-_United_States_Air_Force_Heartland_of_America_Band.mp3"
+    },
+
+    // --- WEBRADIOS (type: "radio") ---
+    {
+      id: "r1",
+      type: "radio",
+      titre: "SomaFM — Christmas Lounge (Ambient & Chill)",
+      artiste: "Flux en direct (AAC 128 kbps)",
+      url: "https://ice5.somafm.com/christmas-128-aac"
+    },
+    {
+      id: "r2",
+      type: "radio",
+      titre: "SomaFM — Xmas in Frisko (Classiques & Raretés)",
+      artiste: "Flux en direct (AAC 128 kbps)",
+      url: "https://ice5.somafm.com/xmasinfrisko-128-aac"
+    },
+    {
+      id: "r3",
+      type: "radio",
+      titre: "SomaFM — Jolly Ol' Soul (Noël Soul & Funk)",
+      artiste: "Flux en direct (AAC 128 kbps)",
+      url: "https://ice6.somafm.com/jollysoul-128-aac"
+    },
+    {
+      id: "r4",
+      type: "radio",
+      titre: "Laut.fm — Radio Christmas (Pop & Hits)",
+      artiste: "Flux en direct (MP3)",
+      url: "https://stream.laut.fm/radio-christmas"
+    },
+    {
+      id: "r5",
+      type: "radio",
+      titre: "Allzic Radio Noël",
+      artiste: "Flux en direct (MP3)",
+      url: "https://allzic42.ice.infomaniak.ch/allzic42.mp3"
+    },
+    {
+      id: "r6",
+      type: "radio",
+      titre: "Bel-RTL 100% Noël",
+      artiste: "Flux en direct (MP3)",
+      url: "https://stream.rcs.revma.com/bazhv72f0znwv"
+    },
+    {
+      id: "r7",
+      type: "radio",
+      titre: "Chérie FM Noël",
+      artiste: "Flux en direct (MP3)",
+      url: "https://streaming.nrjaudio.fm/outpbe6ubafg?origine=fluxradios&aw_0_1st.station=CHERIE-NOEL"
+    },
+    {
+      id: "r8",
+      type: "radio",
+      titre: "Contact X-Mas",
+      artiste: "Flux en direct (MP3)",
+      url: "https://stream.rcs.revma.com/71294xfnyznwv"
+    },
+    {
+      id: "r9",
+      type: "radio",
+      titre: "Crooner Radio Christmas",
+      artiste: "Flux en direct (MP3)",
+      url: "https://croonerradio_christmas.ice.infomaniak.ch/croonerradio-christmas-midfi.mp3"
+    },
+    {
+      id: "r10",
+      type: "radio",
+      titre: "Crooner Radio Christmas Vintage",
+      artiste: "Flux en direct (MP3)",
+      url: "https://croonerradio-christmasvintage.ice.infomaniak.ch/croonerradio-christmasvintage-midfi.mp3"
+    },
+    {
+      id: "r11",
+      type: "radio",
+      titre: "DKL Noël",
+      artiste: "Flux en direct (MP3)",
+      url: "https://stream.rcs.revma.com/6pwqeben0k0uv"
+    },
+    {
+      id: "r12",
+      type: "radio",
+      titre: "Fréquence 3+ Ultra Tubes de Noël",
+      artiste: "Flux en direct (MP3)",
+      url: "https://hls.net-radio.fr/Frequence3Plus-12/Frequence3Plus-12.m3u8"
+    },
+    {
+      id: "r13",
+      type: "radio",
+      titre: "Fréquence 3+ Xmas",
+      artiste: "Flux en direct (MP3)",
+      url: "https://hls.net-radio.fr/Frequence3Plus-19/Frequence3Plus-19.m3u8"
+    },
+    {
+      id: "r14",
+      type: "radio",
+      titre: "Impact FM Noël",
+      artiste: "Flux en direct (AAC 64 kbps)",
+      url: "https://impactfm-noel.ice.infomaniak.ch/impactfm-noel-64.aac"
+    },
+    {
+      id: "r15",
+      type: "radio",
+      titre: "Jazz Radio Christmas Jazz",
+      artiste: "Flux en direct (MP3)",
+      url: "https://jzr-events-01.ice.infomaniak.ch/jzr-events-01.mp3"
+    },
+    {
+      id: "r16",
+      type: "radio",
+      titre: "Joe Christmas",
+      artiste: "Flux en direct (AAC 96 kbps)",
+      url: "http://audio-streaming.joe.be/joe-christmas.aac"
+    },
+    {
+      id: "r17",
+      type: "radio",
+      titre: "La radio de Noël",
+      artiste: "Flux en direct (MP3)",
+      url: "https://stream2.jupinfo.fr:8443/radiodenoel"
+    },
+    {
+      id: "r18",
+      type: "radio",
+      titre: "Nostalgie Christmas",
+      artiste: "Flux en direct (AAC 64 kbps)",
+      url: "https://stream.rcs.revma.com/hdv48cq4ehuvv"
+    },
+    {
+      id: "r19",
+      type: "radio",
+      titre: "Nostalgie Noël",
+      artiste: "Flux en direct (MP3)",
+      url: "https://streaming.nrjaudio.fm/oudny52h9r57?origine=fluxradios&aw_0_1st.station=Nostalgie-Noel"
+    },
+    {
+      id: "r20",
+      type: "radio",
+      titre: "NRJ Christmas Hits",
+      artiste: "Flux en direct (MP3)",
+      url: "https://streaming.nrjaudio.fm/ouar7bw2dqao?origine=fluxradios&aw_0_1st.station=NRJ-Christmas-Hits"
+    },
+    {
+      id: "r21",
+      type: "radio",
+      titre: "NRJ Noël",
+      artiste: "Flux en direct (MP3)",
+      url: "https://streaming.nrjaudio.fm/ougftcrb92oc?origine=fluxradios&aw_0_1st.station=NRJ-Noel"
+    },
+    {
+      id: "r22",
+      type: "radio",
+      titre: "Oüi FM Christmas Rock",
+      artiste: "Flux en direct (MP3)",
+      url: "https://ouifmnoel.ice.infomaniak.ch/ouifmnoel-128.mp3"
+    },
+    {
+      id: "r23",
+      type: "radio",
+      titre: "Phare FM Noël",
+      artiste: "Flux en direct (MP3)",
+      url: "https://str0.creacast.com/pharefmevent"
+    },
+    {
+      id: "r24",
+      type: "radio",
+      titre: "Radio Espace Noël",
+      artiste: "Flux en direct (MP3)",
+      url: "https://radio-espace-thema.ice.infomaniak.ch/radio-espace-thema.mp3"
+    },
+    {
+      id: "r25",
+      type: "radio",
+      titre: "Radio Noël (L'Originale)",
+      artiste: "Flux en direct (MP3)",
+      url: "https://c26.radioboss.fm/stream/320"
+    },
+    {
+      id: "r26",
+      type: "radio",
+      titre: "Radio Scoop Noël",
+      artiste: "Flux en direct (MP3)",
+      url: "https://scoopnoel.ice.infomaniak.ch/radioscoop-noel-128.mp3"
+    },
+    {
+      id: "r27",
+      type: "radio",
+      titre: "RFM Noël",
+      artiste: "Flux en direct (AAC 128 kbps)",
+      url: "http://rfm.lmn.fm/rfm-wr25.aac"
+    },
+    {
+      id: "r28",
+      type: "radio",
+      titre: "Top Music Noël",
+      artiste: "Flux en direct (MP3)",
+      url: "https://sc.creacast.com/topmusic_noel"
+    }
+  ];
+
+  const CLE_STORAGE_VOLUME = "lecteurNoel_volume";
+
+  const audio = document.getElementById("lecteur-audio");
+  const statutEl = document.getElementById("statut-lecture");
+  const annonceUrgenteEl = document.getElementById("annonce-urgente");
+  const pisteActiveEl = document.getElementById("piste-active");
+  const listeMorceauxEl = document.getElementById("liste-morceaux");
+  const listeRadiosEl = document.getElementById("liste-radios");
+
+  const btnPlayPause = document.getElementById("bouton-play-pause");
+  const btnStop = document.getElementById("bouton-stop");
+  const btnPrecedent = document.getElementById("bouton-precedent");
+  const btnSuivant = document.getElementById("bouton-suivant");
+  const btnMuet = document.getElementById("bouton-muet");
+  const btnVolMoins = document.getElementById("bouton-vol-moins");
+  const btnVolPlus = document.getElementById("bouton-vol-plus");
+  const affichageVolumeEl = document.getElementById("affichage-volume");
+
+  let indexActuel = -1;
+
+  function annoncer(message, urgent = false) {
+    statutEl.textContent = message;
+    if (urgent) {
+      annonceUrgenteEl.textContent = "";
+      setTimeout(() => {
+        annonceUrgenteEl.textContent = message;
+      }, 50);
+    }
+  }
+
+  function chargerVolumeSauvegarde() {
+    try {
+      const sauvegarde = localStorage.getItem(CLE_STORAGE_VOLUME);
+      if (sauvegarde !== null) {
+        const valeur = parseFloat(sauvegarde);
+        if (!isNaN(valeur) && valeur >= 0 && valeur <= 1) {
+          audio.volume = valeur;
+        }
+      }
+    } catch (e) {}
+  }
+
+  function sauvegarderVolume(valeur) {
+    try {
+      localStorage.setItem(CLE_STORAGE_VOLUME, String(valeur));
+    } catch (e) {}
+  }
+
+  function ajusterVolume(delta) {
+    if (audio.muted && delta > 0) {
+      audio.muted = false;
+    }
+    const nouveauVolume = Math.min(1, Math.max(0, Math.round((audio.volume + delta) * 10) / 10));
+    audio.volume = nouveauVolume;
+    sauvegarderVolume(nouveauVolume);
+    mettreAJourVolumeUI(true);
+  }
+
+  function mettreAJourVolumeUI(doitAnnoncer = false) {
+    const pourcentage = Math.round(audio.volume * 100);
+    affichageVolumeEl.textContent = audio.muted
+      ? `Volume : ${pourcentage} % (Muet)`
+      : `Volume : ${pourcentage} %`;
+
+    btnVolMoins.disabled = pourcentage <= 0 && !audio.muted;
+    btnVolPlus.disabled = pourcentage >= 100 && !audio.muted;
+
+    btnMuet.setAttribute("aria-pressed", audio.muted ? "true" : "false");
+    btnMuet.textContent = audio.muted ? "Rétablir le son" : "Couper le son";
+
+    if (doitAnnoncer) {
+      const msg = audio.muted ? "Son coupé." : `Volume réglé à ${pourcentage} %.`;
+      annoncer(msg, true);
+    }
+  }
+
+  function initialiserListes() {
+    catalogue.forEach((item, index) => {
+      const li = document.createElement("li");
+      li.id = `item-${item.id}`;
+
+      const infoDiv = document.createElement("div");
+
+      const titreSpan = document.createElement("strong");
+      titreSpan.textContent = item.titre;
+
+      const detailSpan = document.createElement("span");
+      detailSpan.textContent = ` — ${item.artiste} `;
+
+      const lienFlux = document.createElement("a");
+      lienFlux.href = item.url;
+      lienFlux.textContent = "(Lien direct du flux)";
+      lienFlux.target = "_blank";
+      lienFlux.rel = "noopener noreferrer";
+
+      infoDiv.append(titreSpan, detailSpan, lienFlux);
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.dataset.index = index;
+      btn.setAttribute("aria-pressed", "false");
+      btn.setAttribute("aria-label", `Écouter ${item.titre}`);
+      btn.textContent = "Écouter";
+
+      btn.addEventListener("click", () => {
+        if (indexActuel === index && !audio.paused) {
+          audio.pause();
+        } else if (indexActuel === index && audio.paused) {
+          audio.play().catch(gererErreurLecture);
+        } else {
+          chargerEtLire(index);
+        }
+      });
+
+      li.append(infoDiv, btn);
+
+      if (item.type === "morceau") {
+        listeMorceauxEl.appendChild(li);
+      } else {
+        listeRadiosEl.appendChild(li);
+      }
+    });
+  }
+
+  function mettreAJourInterface() {
+    const boutonsListe = document.querySelectorAll("ul button[data-index]");
+    boutonsListe.forEach((btn) => {
+      const idx = Number(btn.dataset.index);
+      const li = btn.closest("li");
+      const item = catalogue[idx];
+      const estActif = idx === indexActuel;
+      const estEnLecture = estActif && !audio.paused;
+
+      btn.setAttribute("aria-pressed", estEnLecture ? "true" : "false");
+      btn.textContent = estEnLecture ? "Pause" : "Écouter";
+      btn.setAttribute(
+        "aria-label",
+        estEnLecture ? `Mettre en pause ${item.titre}` : `Écouter ${item.titre}`
+      );
+
+      if (estActif) {
+        li.classList.add("en-cours");
+        li.setAttribute("aria-current", "true");
+      } else {
+        li.classList.remove("en-cours");
+        li.removeAttribute("aria-current");
+      }
+    });
+
+    const aUnePiste = indexActuel !== -1;
+    btnPlayPause.disabled = !aUnePiste;
+    btnStop.disabled = !aUnePiste;
+    btnPlayPause.textContent = !audio.paused && aUnePiste ? "Pause" : "Lecture";
+  }
+
+  function chargerEtLire(index) {
+    if (index < 0 || index >= catalogue.length) return;
+    indexActuel = index;
+    const item = catalogue[index];
+
+    pisteActiveEl.innerHTML = `<strong>Sélection :</strong> ${item.titre} (${
+      item.type === "radio" ? "Webradio en direct" : item.artiste
+    })`;
+    audio.setAttribute("aria-label", `Lecteur audio : ${item.titre}`);
+    audio.src = item.url;
+    audio.load();
+
+    annoncer(`Chargement de : ${item.titre}...`);
+    mettreAJourInterface();
+    audio.play().catch(gererErreurLecture);
+  }
+
+  function gererErreurLecture(erreur) {
+    console.error("Erreur audio :", erreur);
+    const item = catalogue[indexActuel];
+    const nom = item ? item.titre : "la piste";
+    annoncer(`Impossible de lire ${nom}. Le flux est peut-être indisponible.`, true);
+    mettreAJourInterface();
+  }
+
+  audio.addEventListener("playing", () => {
+    const item = catalogue[indexActuel];
+    annoncer(`Lecture en cours : ${item.titre}`);
+    mettreAJourInterface();
+  });
+
+  audio.addEventListener("pause", () => {
+    if (indexActuel !== -1 && !audio.ended && audio.currentTime > 0) {
+      const item = catalogue[indexActuel];
+      annoncer(`En pause : ${item.titre}`);
+    }
+    mettreAJourInterface();
+  });
+
+  audio.addEventListener("ended", () => {
+    const item = catalogue[indexActuel];
+    if (item && item.type === "morceau") {
+      const suivant = (indexActuel + 1) % catalogue.length;
+      chargerEtLire(suivant);
+    }
+  });
+
+  audio.addEventListener("volumechange", () => {
+    sauvegarderVolume(audio.volume);
+    mettreAJourVolumeUI(false);
+  });
+
+  audio.addEventListener("error", () => {
+    gererErreurLecture();
+  });
+
+  btnPlayPause.addEventListener("click", () => {
+    if (indexActuel === -1) {
+      chargerEtLire(0);
+    } else if (audio.paused) {
+      audio.play().catch(gererErreurLecture);
+    } else {
+      audio.pause();
+    }
+  });
+
+  btnStop.addEventListener("click", () => {
+    audio.pause();
+    audio.removeAttribute("src");
+    audio.load();
+    indexActuel = -1;
+    pisteActiveEl.innerHTML = "<strong>Sélection :</strong> Aucun titre sélectionné.";
+    annoncer("Lecture arrêtée.", true);
+    mettreAJourInterface();
+  });
+
+  btnPrecedent.addEventListener("click", () => {
+    const prev = indexActuel <= 0 ? catalogue.length - 1 : indexActuel - 1;
+    chargerEtLire(prev);
+  });
+
+  btnSuivant.addEventListener("click", () => {
+    const next = (indexActuel + 1) % catalogue.length;
+    chargerEtLire(next);
+  });
+
+  btnVolMoins.addEventListener("click", () => ajusterVolume(-0.1));
+  btnVolPlus.addEventListener("click", () => ajusterVolume(0.1));
+
+  btnMuet.addEventListener("click", () => {
+    audio.muted = !audio.muted;
+    mettreAJourVolumeUI(true);
+  });
+
+  document.addEventListener("keydown", (e) => {
+if (e.altKey && e.shiftKey) {
+switch (e.key) {
+case "p":
+case "P":
+e.preventDefault();
+btnPlayPause.click();
+break;
+case "s":
+case "S":
+e.preventDefault();
+if (!btnStop.disabled) btnStop.click();
+break;
+case "n":
+case "N":
+e.preventDefault();
+btnSuivant.click();
+break;
+case "b":
+case "B":
+e.preventDefault();
+btnPrecedent.click();
+break;
+case "m":
+case "M":
+e.preventDefault();
+btnMuet.click();
+break;
+case "ArrowUp":
+e.preventDefault();
+ajusterVolume(0.1);
+break;
+case "ArrowDown":
+e.preventDefault();
+ajusterVolume(-0.1);
+break;
+}
+}
+});
+chargerVolumeSauvegarde();
+initialiserListes();
+
+// 2. Gestionnaire automatique HLS pour #lecteur-audio (Chrome, Firefox, Edge)
+(function() {
+  const audioEl = document.getElementById('lecteur-audio');
+  if (!audioEl) return;
+
+  let hlsInstance = null;
+
+  function gererFluxHLS(url) {
+    // Nettoie une éventuelle lecture HLS précédente
+    if (hlsInstance) {
+      hlsInstance.destroy();
+      hlsInstance = null;
+    }
+
+    // Vérifie si le lien est un flux .m3u8
+    if (url && url.includes('.m3u8')) {
+      // Safari / iOS gèrent le HLS nativement
+      if (audioEl.canPlayType('application/vnd.apple.mpegurl')) {
+        return;
+      }
+      // Chrome, Firefox, Edge utilisent hls.js
+      if (typeof Hls !== 'undefined' && Hls.isSupported()) {
+        hlsInstance = new Hls();
+        hlsInstance.loadSource(url);
+        hlsInstance.attachMedia(audioEl);
+        hlsInstance.on(Hls.Events.MANIFEST_PARSED, function() {
+          audioEl.play().catch(() => {});
+        });
+      }
+    }
+  }
+
+  // Intercepte les changements via audio.src = "..."
+  const descSrc = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'src');
+  Object.defineProperty(audioEl, 'src', {
+    get: function() { return descSrc.get.call(this); },
+    set: function(val) {
+      descSrc.set.call(this, val);
+      gererFluxHLS(val);
+    }
+  });
+
+  // Intercepte aussi les changements via audio.setAttribute('src', "...")
+  const origSetAttr = audioEl.setAttribute.bind(audioEl);
+  audioEl.setAttribute = function(name, val) {
+    origSetAttr(name, val);
+    if (name.toLowerCase() === 'src') {
+      gererFluxHLS(val);
+    }
+  };
+})();
+</script>
+</body>
+</html>
