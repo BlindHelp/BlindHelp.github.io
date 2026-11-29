@@ -5,7 +5,7 @@ layout: post
 author: BlindHelp
 ---
 
-<footer>Dimanche 29 Novembre 2025</footer>
+<footer>Publié le Dimanche 29 Novembre 2026</footer>
 
 ## 🎄 Radio Noël (L'Originale) : La magie des fêtes en musique
 
