@@ -19,6 +19,8 @@ Plongez dans l'ambiance féerique des fêtes de fin d'année avec **[Radio Noël
 * **Des pépites variées :** Chansons françaises et internationales, chorales traditionnelles, musiques de films de Noël et nouveautés de saison.
 * **Une ambiance continue :** Une diffusion chaleureuse pensée pour accompagner vos préparatifs, vos repas en famille ou vos soirées au coin du feu.
 
+---
+
 ### 🎧 Écouter le direct
 
 <div role="region" aria-label="Lecteur audio en direct de Radio Noël (L'Originale)">
