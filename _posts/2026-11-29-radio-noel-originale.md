@@ -1,5 +1,5 @@
 ---
-title: La Radio Noël Originale est disponible pour l'écoute en cliquant sur ce post
+title: La Radio Noël Originale est disponible pour l'écoute via ce post
 permalink: "/radio-noel-originale/"
 layout: post
 author: BlindHelp
