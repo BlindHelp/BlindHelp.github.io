@@ -1,6 +1,6 @@
 ---
 title: Disponible NVDA 2026.3.2
-permalink: "/nvda-2026-3-1/"
+permalink: "/nvda-2026-3-2/"
 layout: post
 author: BlindHelp
 ---
