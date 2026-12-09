@@ -31,6 +31,14 @@ Si vous préférez consulter l'ensemble des flux audio officiels et les adresses
 
 ---
 
+### 🇧🇪 Radios Belges (VLC)
+
+**Flux Radios** propose désormais sa sélection complète des stations belges (francophones, flamandes et germanophones, incluant les webradios RTBF, RTL, Nostalgie, etc.) directement prête à l'emploi.
+
+Les playlists sont disponibles en téléchargement libre (formats **M3U**, **XSPF** et **TXT**) sur [Flux Radios - Playlist Belgique](https://www.fluxradios.com/VLC-Playlists/VLC-Playlist-Belgique).
+
+---
+
 ### Remerciements
 
 Un grand merci à **l’équipe ClarioTV** pour avoir signalé ce lien mort, vérifié la validité des flux audio et mis à disposition ce fichier `.xspf` parfaitement adapté à une navigation clavier sous VLC !
