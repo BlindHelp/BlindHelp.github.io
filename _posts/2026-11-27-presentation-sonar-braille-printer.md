@@ -146,7 +146,6 @@ Avant de lancer une impression, profitez d'une **prévisualisation accessible** 
 * Le contenu des pages braille et la numérotation.
 * La distinction entre le recto et le verso.
 * La disposition du texte, le nombre total de pages et le nombre de feuilles nécessaires.
-
 Un test d’alignement sur deux pages est également inclus.
 
 ## 14. Écrivez directement en braille avec votre clavier !
@@ -200,12 +199,11 @@ J’aimerais que cette aventure devienne collective ! Vos suggestions, vos idée
 * Langage & Collaboration : Python, développé avec ChatGPT et Claude
 * Systèmes : Windows 10 et Windows 11 (64 bits)
 * Capacités : 90 langues d'interface | +250 tables braille | 52 profils d'embosseuses
-* 👉 Accéder à la page de téléchargement (Google Drive)    
-<https://drive.google.com/file/d/1Fn-6yDwZplS1bpiv28zhEQDia1TcweFM/view?pli=1>
-* 👉 Téléchargement direct du programme d'installation    
-<https://drive.usercontent.google.com/download?id=1Fn-6yDwZplS1bpiv28zhEQDia1TcweFM&export=download&authuser=0&confirm=t>
+* 👉 Accéder à la page de téléchargement (Google Drive) <https://drive.google.com/file/d/1Fn-6yDwZplS1bpiv28zhEQDia1TcweFM/view?pli=1>
+* 👉 Téléchargement direct du programme d'installation <https://drive.usercontent.google.com/download?id=1Fn-6yDwZplS1bpiv28zhEQDia1TcweFM&export=download&authuser=0&confirm=t>
 
 # Remerciements
 
-Un immense merci à Daniel SOUSA PAULO CASIMIRO (Daniel SonarCode) pour le partage généreux de cette présentation détaillée, mais surtout pour son engagement remarquable en faveur de l'accessibilité numérique et de l'autonomie des personnes aveugles et malvoyantes. Merci d'offrir gratuitement à la communauté francophone et internationale un outil aussi complet, pensé par et pour les utilisateurs du braille !    
-« Sonar Braille Printer — Le braille sans frontières ! La technologie au service de notre autonomie ! »    
+Un immense merci à Daniel SOUSA PAULO CASIMIRO (Daniel SonarCode) pour le partage généreux de cette présentation détaillée, mais surtout pour son engagement remarquable en faveur de l'accessibilité numérique et de l'autonomie des personnes aveugles et malvoyantes. Merci d'offrir gratuitement à la communauté francophone et internationale un outil aussi complet, pensé par et pour les utilisateurs du braille !
+
+« Sonar Braille Printer — Le braille sans frontières ! La technologie au service de notre autonomie ! »
