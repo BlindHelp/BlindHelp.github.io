@@ -199,8 +199,22 @@ J’aimerais que cette aventure devienne collective ! Vos suggestions, vos idée
 * Langage & Collaboration : Python, développé avec ChatGPT et Claude
 * Systèmes : Windows 10 et Windows 11 (64 bits)
 * Capacités : 90 langues d'interface | +250 tables braille | 52 profils d'embosseuses
-* 👉 Accéder à la page de téléchargement (Google Drive) <https://drive.google.com/file/d/1Fn-6yDwZplS1bpiv28zhEQDia1TcweFM/view?pli=1>
-* 👉 Téléchargement direct du programme d'installation <https://drive.usercontent.google.com/download?id=1Fn-6yDwZplS1bpiv28zhEQDia1TcweFM&export=download&authuser=0&confirm=t>
+* 👉 [Accéder à la page de téléchargement (Google Drive)](https://drive.google.com/file/d/1Fn-6yDwZplS1bpiv28zhEQDia1TcweFM/view?pli=1)
+* 👉 [Téléchargement direct du programme d'installation](https://drive.usercontent.google.com/download?id=1Fn-6yDwZplS1bpiv28zhEQDia1TcweFM&export=download&authuser=0&confirm=t)
+
+## ⚠️ Avertissement concernant les liens de téléchargement
+
+> **Information importante :** Les liens habituels pour télécharger **Sonar Braille Printer** ne sont malheureusement plus valides pour le moment :
+> * 👉 [Accéder à la page de téléchargement (Google Drive)](https://drive.google.com/file/d/1Fn-6yDwZplS1bpiv28zhEQDia1TcweFM/view?pli=1)
+> * 👉 [Téléchargement direct du programme d'installation](https://drive.usercontent.google.com/download?id=1Fn-6yDwZplS1bpiv28zhEQDia1TcweFM&export=download&authuser=0&confirm=t)
+> 
+> Nous suivons la situation de près et mettrons cet article à jour dès que de nouveaux liens fonctionnels seront disponibles.
+
+### Question concernant Sonar Braille Printer
+
+En attendant le rétablissement des téléchargements, ou si vous avez une question spécifique à propos de cet outil, vous pouvez joindre directement son créateur par e-mail :
+
+[Contacter l'auteur de Sonar Braille Printer : Daniel SOUSA PAULO CASIMIRO](mailto:dj_daniel_sousa@outlook.pt?subject=Question%20concernant%20Sonar%20Braille%20Printer)
 
 # Remerciements
 
