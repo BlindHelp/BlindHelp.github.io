@@ -59,7 +59,7 @@ Pour tirer le meilleur parti de <span lang="es">LNS Phonon TTS</span> et facilit
 
 ---
 
-## <span lang="es">Tutoriel vidéo et audio (en espagnol)</span>
+## <span lang="fr">Tutoriel vidéo et audio (en espagnol)</span>
 
 Vous pouvez écouter et visionner la démonstration complète du logiciel directement sur YouTube :
 
@@ -72,7 +72,7 @@ Vous pouvez écouter et visionner la démonstration complète du logiciel direct
 Voici les liens directs partagés dans la publication originale (liens permanents) :
 
 1. **Programme portable (fichier ZIP principal) :** [Télécharger <span lang="es">LNS Phonon TTS</span> (Google Drive)](https://drive.google.com/uc?id=1chjolo5icCJSr3jz30Eklq6issUXv6_4&export=download)
-2. **Bibliothèques Visual C++ (paquet redistribuable requis) :** [Télécharger les bibliothèques Visual C++ (Google Drive)](https://drive.google.com/uc?id=18hnxc-Tcko2Ej3yHNsPddpaMjxCeaFyY&export=download)
+2. **Bibliothèques Visual C++ (paquet redistribuable requis sur certains systèmes) :** [Télécharger les bibliothèques Visual C++ (Google Drive)](https://drive.google.com/uc?id=18hnxc-Tcko2Ej3yHNsPddpaMjxCeaFyY&export=download)
 3. **Tutoriel en audio et vidéo (téléchargement direct) :** [Télécharger le tutoriel audio/vidéo (Google Drive)](https://drive.google.com/uc?id=1v6voCfBbQKIn03-EnW-MINRDftc-sBj9&export=download)
 4. **Plateforme de clonage vocal :** [Accéder à Gradium Studio](https://gradium.ai)
 
