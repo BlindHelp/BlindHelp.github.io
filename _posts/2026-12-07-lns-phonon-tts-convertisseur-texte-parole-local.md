@@ -1,5 +1,5 @@
 ---
-title: LNS Phonon TTS  - Convertisseur de texte en parole 100 % local
+title: LNS Phonon TTS - Convertisseur de texte en parole 100 % local
 permalink: "/lns-phonon-tts-convertisseur-texte-parole-local/"
 layout: post
 author: BlindHelp
