@@ -1,5 +1,5 @@
 ---
-title: Phonon for NVDA  - 102 voix neurales hors ligne et ultra-rapides pour votre lecteur d'écran
+title: Phonon for NVDA - 102 voix neurales hors ligne et ultra-rapides pour votre lecteur d'écran
 permalink: "/phonon-for-nvda-extension-synthese-vocale-hors-ligne/"
 layout: post
 author: BlindHelp
