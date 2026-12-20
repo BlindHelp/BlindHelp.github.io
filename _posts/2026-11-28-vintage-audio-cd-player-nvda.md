@@ -1,5 +1,5 @@
 ---
-title: Vintage Audio CD Player - redécouvrez le plaisir des CD audio avec NVDA
+title: "Vintage Audio CD Player - redécouvrez le plaisir des CD audio avec NVDA"
 permalink: "/vintage-audio-cd-player-nvda/"
 layout: post
 author: BlindHelp
