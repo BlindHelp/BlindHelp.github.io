@@ -5,7 +5,7 @@ layout: post
 author: BlindHelp
 ---
 
-<footer>Publié le Mercredi 30 Septembre 2026 - Dernière mise à jour le Mardi 8 Décembre 2026</footer>
+<footer>Publié le Mercredi 30 Septembre 2026 - Dernière mise à jour le Dimanche 20 Décembre 2026</footer>
 
 Coucou mes amis du blog de BlindHelp!    
 Une nouvelle version de l'extension freeAudio (anciennement freeradio) vient d'être publié.    
@@ -36,17 +36,17 @@ freeAudio est une extension de radio Internet, podcast, livre audio et musique l
 * ID : freeAudio
 * Version minimale de NVDA : 2025.1
 * Dernière version NVDA testée : 2026.3
-* Version disponible : 2026.25.7
+* Version disponible : 2026.26.0
 * Canal : Stables
 * Page web : <https://github.com/Surveyor123/freeAudio>
 * Licence : GPL v2
 * URL de la Licence : <https://www.gnu.org/licenses/gpl-2.0.html>
-* URL de téléchargement : <https://github.com/Surveyor123/freeAudio/releases/download/v2026.25.7/freeAudio-2026.25.7.nvda-addon>
+* URL de téléchargement : <https://github.com/Surveyor123/freeAudio/releases/download/v2026.26.0/freeAudio-2026.26.0.nvda-addon>
 * URL du code source : <https://github.com/Surveyor123/freeAudio>
 * URL des avis : <https://github.com/nvaccess/addon-datastore/discussions/11907>
-* Date de publication : 08/12/2026
-* Résultats de l’analyse par VirusTotal : 0 analyseur de logiciels malveillants a détecté cette extension comme potentiellement malveillante (sur 0).
-* URL de l’analyse par VirusTotal : <https://www.virustotal.com/gui/file/d5344f2b28645230ed4ed4b94b1d8acf26ebd0edc5a0e4a129b8783eb34bf086>
+* Date de publication : 20/12/2026
+* Résultats de l’analyse par VirusTotal : 0 analyseur de logiciels malveillants a détecté cette extension comme potentiellement malveillante (sur 65).
+* URL de l’analyse par VirusTotal : <https://www.virustotal.com/gui/file/e8c460a49f05ae8eb8d097470d7e5bb50339149f0873154a511441f7bae38b9a>
 
 ---
 
