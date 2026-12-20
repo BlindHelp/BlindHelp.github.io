@@ -3,10 +3,11 @@ title: "Vintage Audio CD Player - redécouvrez le plaisir des CD audio avec NVDA
 permalink: "/vintage-audio-cd-player-nvda/"
 layout: post
 author: BlindHelp
-excerpt: "Présentation complète de l'extension NVDA Vintage Audio CD Player par Chris Gilland, un lecteur CD rétro simple, accessible et autonome."
 ---
 
 <footer>Publié le Samedi 28 Novembre 2026</footer>
+
+# Présentation complète de l'extension NVDA Vintage Audio CD Player par Chris Gilland, un lecteur CD rétro simple, accessible et autonome
 
 Développée par **Chris Gilland**, l'extension **Vintage Audio CD Player** transforme le lecteur CD de votre ordinateur en un lecteur de CD audio simple, chaleureux et nostalgique. Le concept est limpide : insérez un disque, appuyez sur *Lecture* (*Play*) et profitez de votre musique.
 
