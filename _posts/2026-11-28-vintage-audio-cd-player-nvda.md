@@ -36,7 +36,10 @@ Tout est intégré directement dans l'extension : grâce à son propre moteur de
   * Consulter la fiche officielle sur le [NVDA Add-on Store](https://addonstore.nvaccess.org/?channel=stable&language=en&apiVersion=2026.3.2&addonId=vintageAudioCDPlayer)
   * Télécharger depuis le catalogue francophone [NVDA.FR](https://www.nvda.fr/a50?addon_id=vintageAudioCDPlayer)
   * Participer aux discussions ou laisser un avis sur le [dépôt communautaire GitHub NV Access](https://github.com/nvaccess/addon-datastore/discussions/13332)
-* **Informations techniques :** Version actuelle `1.0` (canal *stable*) • Auteur : Chris Gilland • ID : `vintageAudioCDPlayer`.
+* **Informations techniques :**
+  * Version actuelle `1.0` (canal *stable*)
+  * Auteur : Chris Gilland
+  * ID : `vintageAudioCDPlayer`.
 
 ---
 
