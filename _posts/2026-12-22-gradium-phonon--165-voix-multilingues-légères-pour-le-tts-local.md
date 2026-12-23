@@ -321,6 +321,7 @@ import ptts
 # 1. Charger le modèle français (40 millions de paramètres)
 # Le modèle est téléchargé une seule fois puis conservé en mémoire cache sur votre ordinateur.
 moteur_vocal = ptts.TTS("hf://gradium/phonon-40m-fr", lang="fr", quant="q8")
+```
 
 ### Méthode 3 : automatisation sous Windows avec des scripts (`.bat`) accessibles
 
