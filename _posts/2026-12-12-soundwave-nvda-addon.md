@@ -5,7 +5,7 @@ layout: post
 author: BlindHelp
 ---
 
-<footer>Publié le Samedi 12 Décembre 2026</footer>
+<footer>Publié le Samedi 12 Décembre 2026 - Dernière mise à jour le Dimanche 27 Décembre 2026</footer>
 
 
 # soundWave : Exportez vos textes en fichiers audio via NVDA
